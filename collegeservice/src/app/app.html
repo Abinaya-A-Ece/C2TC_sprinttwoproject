@@ -1,0 +1,87 @@
+<div class="container">
+
+  <h1>College Management System</h1>
+
+  <form (ngSubmit)="addCollege()" class="form-box">
+
+    <div class="row">
+      <div class="col">
+        <label>College Name</label>
+        <input type="text" [(ngModel)]="collegeForm.collegeName" name="collegeName" required />
+      </div>
+
+      <div class="col">
+        <label>Location</label>
+        <input type="text" [(ngModel)]="collegeForm.location" name="location" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>University</label>
+        <input type="text" [(ngModel)]="collegeForm.university" name="university" required />
+      </div>
+
+      <div class="col">
+        <label>Total Departments</label>
+        <input type="number" [(ngModel)]="collegeForm.totalDepartments" name="totalDepartments" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Established Year</label>
+        <input type="number" [(ngModel)]="collegeForm.establishedYear" name="establishedYear" required />
+      </div>
+
+      <div class="col">
+        <label>Principal Name</label>
+        <input type="text" [(ngModel)]="collegeForm.principalName" name="principalName" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Accreditation</label>
+        <input type="text" [(ngModel)]="collegeForm.accreditation" name="accreditation" required />
+      </div>
+    </div>
+
+    <button type="submit" class="add-btn">Add College</button>
+
+  </form>
+
+  <h2>College Records</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>University</th>
+        <th>Departments</th>
+        <th>Established</th>
+        <th>Principal</th>
+        <th>Accreditation</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of colleges">
+        <td>{{c.id}}</td>
+        <td>{{c.collegeName}}</td>
+        <td>{{c.location}}</td>
+        <td>{{c.university}}</td>
+        <td>{{c.totalDepartments}}</td>
+        <td>{{c.establishedYear}}</td>
+        <td>{{c.principalName}}</td>
+        <td>{{c.accreditation}}</td>
+        <td><button class="delete-btn" (click)="deleteCollege(c.id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
